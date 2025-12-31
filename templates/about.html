@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}À propos – Diabète Info{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Section principale avec logo -->
+    <div class="text-center mb-5">
+        <img src="{% static 'img/Diabetes-awareness-blue-circle.jpg' %}" alt="Logo officiel du diabète" width="200" class="rounded-circle shadow mb-4">
+        <h1 class="display-5 text-primary fw-bold">Diabète Info</h1>
+        <p class="lead fs-4">Un site dédié à la sensibilisation et à la prévention du diabète</p>
+    </div>
+
+    <!-- Mission -->
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <h2 class="text-primary mb-4">Notre mission</h2>
+            <p class="fs-5">Le diabète touche des millions de personnes dans le monde. Ce site a pour objectif de :</p>
+            <ul class="list-group list-group-flush fs-5">
+                <li class="list-group-item">Informer sur les types, symptômes et complications du diabète</li>
+                <li class="list-group-item">Promouvoir la prévention par une alimentation saine et l'activité physique</li>
+                <li class="list-group-item">Fournir des conseils pratiques et des infographies claires</li>
+                <li class="list-group-item">Sensibiliser pour un dépistage précoce et une meilleure qualité de vie</li>
+            </ul>
+        </div>
+        <div class="col-lg-6 text-center">
+            <img src="{% static 'img/CDC-Type-2-Prevention.jpg' %}" alt="Prévention du diabète de type 2" class="img-fluid rounded shadow">
+        </div>
+    </div>
+
+    <!-- Infographies -->
+    <div class="text-center my-5">
+        <h2 class="text-primary mb-4">Ressources éducatives</h2>
+        <img src="{% static 'img/Infographie Bénéfices activité physique.jpg' %}" alt="Bénéfices de l'activité physique" class="img-fluid rounded shadow mb-4" style="max-width: 900px;">
+        <img src="{% static 'img/symptoms.treatmennt.prevention.jpg' %}" alt="Symptômes, traitement et prévention" class="img-fluid rounded shadow" style="max-width: 900px;">
+    </div>
+
+    <!-- Crédit personnel -->
+    <div class="text-center bg-light py-5 rounded shadow-sm">
+        <p class="fs-4 mb-0">
+            Site développé avec <span class="text-danger fs-3">❤️</span> par <strong>Boulakehal</strong>
+        </p>
+        <p class="fst-italic text-primary fs-5 mt-3 mb-0">
+            "Parce que s’informer sur le diabète aujourd’hui, c’est protéger sa santé demain."
+        </p>
+    </div>
+</div>
+{% endblock %}

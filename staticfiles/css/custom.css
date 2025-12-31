@@ -1,0 +1,37 @@
+/* Couleurs thème "diabète" : bleu turquoise + violet clair */
+:root {
+    --primary: #2AB7CA;
+    --secondary: #4C5270;
+    --accent: #FF6B6B;
+}
+
+body {
+    background: #f4f9fc;
+}
+
+.navbar {
+    background-color: var(--primary) !important;
+}
+
+.navbar .nav-link {
+    color: white !important;
+    font-weight: 600;
+}
+
+.navbar .nav-link:hover {
+    color: var(--accent) !important;
+}
+
+h1, h2, h3 {
+    color: var(--secondary);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent);
+}
+

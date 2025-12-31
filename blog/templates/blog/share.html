@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Partager "{{ post.title }}"{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1>Partager l'article "{{ post.title }}" par email</h1>
+
+    {% if sent %}
+        <div class="alert alert-success">L'article a été envoyé avec succès !</div>
+        <a href="{{ post.get_absolute_url }}" class="btn btn-primary">Retour à l'article</a>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Envoyer l'email</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

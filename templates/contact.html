@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center text-primary mb-4">Contactez-nous</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form>
+                <input class="form-control mb-3" type="text" placeholder="Nom">
+                <input class="form-control mb-3" type="email" placeholder="Email">
+                <textarea class="form-control mb-3" rows="5" placeholder="Message"></textarea>
+                <button class="btn btn-primary w-100">Envoyer</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

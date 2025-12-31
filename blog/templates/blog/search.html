@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Recherche dans les articles{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center text-primary mb-5">Rechercher un article</h1>
+
+    <!-- Formulaire de recherche -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-8">
+            <form method="get" action="{% url 'blog:post_search' %}" class="d-flex">
+                <input type="text" name="query" class="form-control me-2" placeholder="Ex: prévention diabète, alimentation..." value="{{ query|default:'' }}" required>
+                <button type="submit" class="btn btn-primary">Rechercher</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Résultats -->
+    {% if query %}
+        <h3 class="mb-4">Résultats pour "<strong>{{ query }}</strong>"</h3>
+
+        {% if results %}
+            <div class="row">
+                {% for post in results %}
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h5><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h5>
+                            <p class="text-muted">Publié le {{ post.publish|date:"d/m/Y" }}</p>
+                            <p>{{ post.body|truncatewords:50 }}</p>
+                            <a href="{{ post.get_absolute_url }}" class="btn btn-primary btn-sm">Lire l'article</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                Aucun article trouvé pour "{{ query }}". Essayez d'autres mots-clés !
+            </div>
+        {% endif %}
+    {% else %}
+        <p class="text-center">Entrez un terme pour rechercher dans les articles sur le diabète.</p>
+    {% endif %}
+</div>
+{% endblock %}

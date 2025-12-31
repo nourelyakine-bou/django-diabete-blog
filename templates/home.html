@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Accueil – Diabète Info{% endblock %}
+
+{% block content %}
+<div class="bg-primary text-white py-5 text-center">
+    <div class="container">
+        <img src="{% static 'img/Diabetes-awareness-blue-circle.jpg' %}" alt="Logo Diabète" width="150" class="rounded-circle shadow mb-4">
+        <h1 class="display-4 fw-bold">Sensibilisation au Diabète</h1>
+        <p class="lead fs-3 mb-4">Informez-vous, prévenez et gérez mieux le diabète au quotidien</p>
+        <a href="{% url 'blog:post_list' %}" class="btn btn-light btn-lg">Voir les articles</a>
+    </div>
+</div>
+
+<div class="container my-5 text-center">
+    <h2 class="text-primary mb-4">Prévenir le diabète de type 2</h2>
+    <img src="{% static 'img/CDC-Type-2-Prevention.jpg' %}" alt="Prévention type 2" class="img-fluid rounded shadow mb-4">
+</div>
+
+<div class="container my-5 text-center bg-light py-5 rounded">
+    <h2 class="text-primary mb-4">Bénéfices de l'activité physique</h2>
+    <img src="{% static 'img/Infographie Bénéfices activité physique.jpg' %}" alt="Activité physique" class="img-fluid rounded shadow mb-4">
+</div>
+
+<div class="container my-5 text-center">
+    <h2 class="text-primary mb-4">Symptômes, traitement et prévention</h2>
+    <img src="{% static 'img/symptoms.treatmennt.prevention.jpg' %}" alt="Symptômes traitement prévention" class="img-fluid rounded shadow">
+</div>
+{% endblock %}
